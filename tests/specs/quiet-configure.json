@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Set Quiet Hours",
+    "steps": [
+      {
+        "expect": [
+          {
+            "method": "sendMessage",
+            "payload": {
+              "text": "Schedule alert suppression periods"
+            }
+          }
+        ],
+        "send": {
+          "callback": "quiet:configure"
+        }
+      }
+    ]
+  }
+]
