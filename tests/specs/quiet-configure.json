@@ -1,19 +1,17 @@
 [
   {
-    "name": "Set Quiet Hours",
+    "name": "Set Quiet Hours shows off state",
     "steps": [
       {
+        "send": { "callback": "quiet:configure" },
         "expect": [
           {
-            "method": "sendMessage",
+            "method": "editMessageText",
             "payload": {
-              "text": "Schedule alert suppression periods"
+              "text": "🌙 Quiet hours are off.\n\nSet a window to pause alerts while you sleep."
             }
           }
-        ],
-        "send": {
-          "callback": "quiet:configure"
-        }
+        ]
       }
     ]
   }

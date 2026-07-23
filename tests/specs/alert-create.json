@@ -1,19 +1,17 @@
 [
   {
-    "name": "Create Alert",
+    "name": "Create Alert shows empty state",
     "steps": [
       {
+        "send": { "callback": "alert:create" },
         "expect": [
           {
-            "method": "sendMessage",
+            "method": "editMessageText",
             "payload": {
-              "text": "Configure threshold or percent-move alerts"
+              "text": "🔔 No alerts yet.\n\nCreate one to get notified when prices move."
             }
           }
-        ],
-        "send": {
-          "callback": "alert:create"
-        }
+        ]
       }
     ]
   }

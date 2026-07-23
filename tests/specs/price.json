@@ -1,19 +1,17 @@
 [
   {
-    "name": "/price",
+    "name": "/price shows error when watchlist is empty",
     "steps": [
       {
+        "send": { "text": "/price" },
         "expect": [
           {
             "method": "sendMessage",
             "payload": {
-              "text": "Query current prices for watchlist or specific ticker"
+              "text": "📋 Your watchlist is empty.\n\nAdd a coin first, then check prices."
             }
           }
-        ],
-        "send": {
-          "text": "/price"
-        }
+        ]
       }
     ]
   }
