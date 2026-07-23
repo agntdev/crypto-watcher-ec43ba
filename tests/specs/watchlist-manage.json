@@ -1,19 +1,26 @@
 [
   {
-    "name": "Manage Watchlist",
+    "name": "Manage Watchlist shows seeded coins",
     "steps": [
       {
+        "send": { "text": "/start" },
         "expect": [
           {
             "method": "sendMessage",
+            "payload": { "text": "👋 Welcome to Crypto Watcher!\n\nI track crypto prices and alert you when things move.\n\nYour watchlist starts with BTC, ETH, and TON. Tap a button below to manage it, check prices, or set alerts." }
+          }
+        ]
+      },
+      {
+        "send": { "callback": "watchlist:manage" },
+        "expect": [
+          {
+            "method": "editMessageText",
             "payload": {
-              "text": "Add/remove coins with typo suggestions"
+              "text": "📋 Your watchlist:\n\n• BTC — Bitcoin\n• ETH — Ethereum\n• TON — Toncoin\n\nTap a button below to add or remove coins."
             }
           }
-        ],
-        "send": {
-          "callback": "watchlist:manage"
-        }
+        ]
       }
     ]
   }

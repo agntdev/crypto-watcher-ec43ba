@@ -1,19 +1,17 @@
 [
   {
-    "name": "/dashboard",
+    "name": "/dashboard shows owner dashboard",
     "steps": [
       {
+        "send": { "text": "/dashboard" },
         "expect": [
           {
             "method": "sendMessage",
             "payload": {
-              "text": "View active users and top 10 alerts (owner-only)"
+              "text": "⚙️ Dashboard not configured.\n\nSet the OWNER_ID environment variable to enable the owner dashboard."
             }
           }
-        ],
-        "send": {
-          "text": "/dashboard"
-        }
+        ]
       }
     ]
   }

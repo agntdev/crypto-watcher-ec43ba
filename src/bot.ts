@@ -6,7 +6,10 @@ import type { StorageAdapter } from "grammy";
 // bot grows. Durable domain data must NOT live here — use the toolkit's
 // persistent storage (see AGENTS.md).
 export interface Session {
-  // example: step?: "awaiting_amount";
+  /** Current flow step for multi-step conversations. */
+  step?: string;
+  /** Flow scratch data — transient, resets when step clears. */
+  flow?: Record<string, unknown>;
 }
 
 export type Ctx = BotContext<Session>;

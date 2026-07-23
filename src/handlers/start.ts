@@ -1,17 +1,55 @@
 import { Composer } from "grammy";
 import type { Ctx } from "../bot.js";
-import { mainMenuKeyboard } from "../toolkit/index.js";
+import { mainMenuKeyboard, inlineButton, inlineKeyboard } from "../toolkit/index.js";
+import { getUser, setUser, getWatchlist, addToWatchlist } from "../storage.js";
 
-// The /start handler renders the bot's MAIN MENU — the primary way users operate
-// a button-first bot. A feature adds its own button by calling
-// `registerMainMenuItem(...)` in its own `src/handlers/<slug>.ts`; this handler
-// renders whatever is registered (plus a Help button), so you do NOT edit this
-// file to add a feature. Send ONE message — no placeholder line above the menu.
+// ─── Register main-menu items (other handlers import this) ───────────
+import { registerMainMenuItem } from "../toolkit/index.js";
+
+registerMainMenuItem({ label: "💰 Prices", data: "price:watchlist", order: 10 });
+registerMainMenuItem({ label: "📋 Watchlist", data: "watchlist:manage", order: 20 });
+registerMainMenuItem({ label: "🔔 Alerts", data: "alert:create", order: 30 });
+registerMainMenuItem({ label: "🌙 Quiet Hours", data: "quiet:configure", order: 40 });
+
+// ─── Onboarding flow ─────────────────────────────────────────────────
+const SEED_COINS = [
+  { ticker: "BTC", display_name: "Bitcoin", fiat_currency: "usd" },
+  { ticker: "ETH", display_name: "Ethereum", fiat_currency: "usd" },
+  { ticker: "TON", display_name: "Toncoin", fiat_currency: "usd" },
+];
+
+const WELCOME =
+  "👋 Welcome to Crypto Watcher!\n\n" +
+  "I track crypto prices and alert you when things move.\n\n" +
+  "Your watchlist starts with BTC, ETH, and TON. " +
+  "Tap a button below to manage it, check prices, or set alerts.";
+
 const composer = new Composer<Ctx>();
 
-const WELCOME = "👋 Welcome! Tap a button below to get started.";
-
 composer.command("start", async (ctx) => {
+  const userId = ctx.from?.id;
+  if (!userId) return;
+
+  // Seed watchlist on first start
+  const existing = await getWatchlist(userId);
+  if (existing.length === 0) {
+    for (const coin of SEED_COINS) {
+      await addToWatchlist({
+        user_id: userId,
+        ticker: coin.ticker,
+        display_name: coin.display_name,
+        fiat_currency: coin.fiat_currency,
+      });
+    }
+  }
+
+  // Store user record
+  await setUser(userId, { telegram_id: userId });
+
+  // Clear any active flow
+  ctx.session.step = undefined;
+  ctx.session.flow = undefined;
+
   await ctx.reply(WELCOME, { reply_markup: mainMenuKeyboard() });
 });
 

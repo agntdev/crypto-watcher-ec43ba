@@ -7,7 +7,9 @@
         "expect": [
           {
             "method": "sendMessage",
-            "payload": { "text": "👋 Welcome! Tap a button below to get started." }
+            "payload": {
+              "text": "👋 Welcome to Crypto Watcher!\n\nI track crypto prices and alert you when things move.\n\nYour watchlist starts with BTC, ETH, and TON. Tap a button below to manage it, check prices, or set alerts."
+            }
           }
         ]
       }
